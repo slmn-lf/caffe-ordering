@@ -110,6 +110,11 @@ class Order extends BaseController
             return $this->response->setJSON(['success' => false, 'message' => 'Cart kosong.']);
         }
 
+        $customerName = trim($json['customer_name'] ?? '');
+        if ($customerName === '') {
+            return $this->response->setJSON(['success' => false, 'message' => 'Nama pemesan harus diisi.']);
+        }
+
         $tableToken = $json['table_token'] ?? '';
         $tableModel = new CafeTableModel();
         $table = $tableModel->where('token', $tableToken)->where('is_active', true)->first();
@@ -193,6 +198,7 @@ class Order extends BaseController
             $orderId = $orderModel->insert([
                 'table_id'       => $table->id,
                 'order_via'      => 'qr',
+                'customer_name'  => $customerName,
                 'payment_status' => 'paid',
                 'payment_method' => 'midtrans',
                 'total'          => $grandTotal,

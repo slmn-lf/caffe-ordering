@@ -306,6 +306,17 @@ class Menus extends BaseController
             return null;
         }
 
+        $hasActualFile = false;
+        foreach ($files as $file) {
+            if ($file && $file->isValid()) {
+                $hasActualFile = true;
+                break;
+            }
+        }
+        if (! $hasActualFile) {
+            return null;
+        }
+
         $maxSize = 2 * 1024 * 1024;
         $validTypes = ['image/jpeg', 'image/png', 'image/webp'];
 

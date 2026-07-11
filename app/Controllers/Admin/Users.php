@@ -8,12 +8,12 @@ use App\Models\UserModel;
 
 class Users extends BaseController
 {
-    private const ROLES = ['admin', 'kasir', 'kitchen', 'barista'];
+    private const ROLES = ['admin', 'kasir', 'kitchen', 'barista', 'qc'];
 
     private const CREATE_RULES = [
         'name'             => 'required|min_length[3]|max_length[100]',
         'email'            => 'required|valid_email|is_unique[users.email]|max_length[100]',
-        'role'             => 'required|in_list[admin,kasir,kitchen,barista]',
+        'role'             => 'required|in_list[admin,kasir,kitchen,barista,qc]',
         'password'         => 'required|min_length[8]',
         'confirm_password' => 'required|matches[password]',
         'is_active'        => 'required|in_list[0,1]',
@@ -104,7 +104,7 @@ class Users extends BaseController
         $rules = [
             'name'             => 'required|min_length[3]|max_length[100]',
             'email'            => 'required|valid_email|max_length[100]|is_unique[users.email,id,' . $id . ']',
-            'role'             => 'required|in_list[admin,kasir,kitchen,barista]',
+            'role'             => 'required|in_list[admin,kasir,kitchen,barista,qc]',
             'password'         => 'permit_empty|min_length[8]',
             'confirm_password' => 'permit_empty|matches[password]',
             'is_active'        => 'required|in_list[0,1]',

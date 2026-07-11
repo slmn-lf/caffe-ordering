@@ -82,6 +82,54 @@ if ($role === 'admin' || has_permission('tables', 'read')) {
             : [],
     ];
 }
+
+if ($role === 'admin' || has_permission('orders', 'read')) {
+    $menuItems[] = [
+        'label' => 'Orders',
+        'url'   => 'admin/orders',
+        'icon'  => 'shopping-cart',
+    ];
+}
+
+if ($role === 'admin' || $role === 'kasir') {
+    $menuItems[] = [
+        'label' => 'Pesanan Manual',
+        'url'   => 'kasir/order',
+        'icon'  => 'clipboard-list',
+    ];
+}
+
+if ($role === 'admin' || $role === 'kasir') {
+    $menuItems[] = [
+        'label' => 'Siap Ambil',
+        'url'   => 'kasir/order/list',
+        'icon'  => 'package-open',
+    ];
+}
+
+if ($role === 'admin' || $role === 'qc' || has_permission('orders', 'read')) {
+    $menuItems[] = [
+        'label' => 'QC Station',
+        'url'   => 'qc/orders',
+        'icon'  => 'clipboard-check',
+    ];
+}
+
+if ($role === 'admin' || $role === 'kitchen') {
+    $menuItems[] = [
+        'label' => 'Display Dapur',
+        'url'   => 'kitchen/orders',
+        'icon'  => 'cooking-pot',
+    ];
+}
+
+if ($role === 'admin' || $role === 'barista') {
+    $menuItems[] = [
+        'label' => 'Display Barista',
+        'url'   => 'barista/orders',
+        'icon'  => 'coffee',
+    ];
+}
 ?>
 <aside id="sidebar"
     class="fixed inset-y-0 left-0 z-40 bg-white border-r border-gray-200 flex flex-col overflow-hidden">

@@ -24,6 +24,9 @@ $routes->group('admin', ['filter' => 'auth:admin'], static function ($routes) {
 });
 
 $routes->group('admin', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('orders', 'Admin\Orders::index');
+    $routes->get('orders/(:num)', 'Admin\Orders::detail/$1');
+
     $routes->get('categories', 'Admin\Categories::index');
     $routes->get('categories/create', 'Admin\Categories::create');
     $routes->post('categories', 'Admin\Categories::store');
@@ -65,3 +68,29 @@ $routes->group('admin', ['filter' => 'auth'], static function ($routes) {
 $routes->post('order/submit', 'Order::submit');
 $routes->get('order/success/(:any)', 'Order::success/$1');
 $routes->get('order/(:any)', 'Order::index/$1');
+
+$routes->group('kasir', ['filter' => 'auth:kasir,admin'], static function ($routes) {
+    $routes->get('order', 'Kasir\Order::index');
+    $routes->get('order/list', 'Kasir\Order::list');
+    $routes->get('order/list/api', 'Kasir\Order::listApi');
+    $routes->post('order/submit', 'Kasir\Order::submit');
+    $routes->get('order/success/(:any)', 'Kasir\Order::success/$1');
+});
+
+$routes->group('qc', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('orders', 'QC\Order::index');
+    $routes->get('orders/api', 'QC\Order::api');
+    $routes->post('orders/complete/(:num)', 'QC\Order::complete/$1');
+});
+
+$routes->group('kitchen', ['filter' => 'auth:kitchen,admin'], static function ($routes) {
+    $routes->get('orders', 'Kitchen\Order::index');
+    $routes->post('orders/proses/(:num)', 'Kitchen\Order::proses/$1');
+    $routes->post('orders/selesai/(:num)', 'Kitchen\Order::selesai/$1');
+});
+
+$routes->group('barista', ['filter' => 'auth:barista,admin'], static function ($routes) {
+    $routes->get('orders', 'Barista\Order::index');
+    $routes->post('orders/proses/(:num)', 'Barista\Order::proses/$1');
+    $routes->post('orders/selesai/(:num)', 'Barista\Order::selesai/$1');
+});

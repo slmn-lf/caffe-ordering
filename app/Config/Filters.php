@@ -74,7 +74,7 @@ class Filters extends BaseFilters
     public array $globals = [
         'before' => [
             // 'honeypot',
-            'csrf' => ['except' => ['login', 'order/submit']],
+            'csrf' => ['except' => ['login', 'order/submit', 'kasir/order/submit', 'kitchen/orders/proses/*', 'kitchen/orders/selesai/*', 'barista/orders/proses/*', 'barista/orders/selesai/*', 'qc/orders/complete/*']],
             // 'invalidchars',
         ],
         'after' => [

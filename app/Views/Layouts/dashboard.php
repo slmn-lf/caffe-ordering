@@ -111,7 +111,7 @@
     <div id="sidebar-backdrop" class="fixed inset-0 bg-black/30 z-30" onclick="closeMobileSidebar()"></div>
 
     <div class="flex min-h-screen">
-        <?php if (in_array($displayRole, ['admin', 'kasir', 'barista', 'kitchen'])): ?>
+        <?php if (in_array($displayRole, ['admin', 'kasir', 'barista', 'kitchen', 'qc'])): ?>
         <?= view('Component/sidebar', ['role' => $displayRole]) ?>
         <?php endif; ?>
 

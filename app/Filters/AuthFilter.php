@@ -15,8 +15,9 @@ class AuthFilter implements FilterInterface
         }
 
         if ($arguments) {
-            $role = $arguments[0];
-            if (session()->get('role') !== $role) {
+            $allowed = explode(',', $arguments[0]);
+            $userRole = session()->get('role');
+            if (!in_array($userRole, $allowed, true)) {
                 return redirect()->to('/dashboard')->with('error', 'Anda tidak memiliki akses ke halaman tersebut');
             }
         }

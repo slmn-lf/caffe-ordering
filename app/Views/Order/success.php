@@ -18,7 +18,20 @@
         </div>
 
         <h1 class="text-xl font-bold text-gray-900 mb-1">Pesanan Berhasil!</h1>
-        <p class="text-sm text-gray-500 mb-8 text-center">Pesanan kamu sedang diproses oleh tim dapur kami.</p>
+        <p class="text-sm text-gray-500 mb-6 text-center">Pesanan kamu sedang diproses oleh tim dapur kami.</p>
+
+        <?php if (!empty($order->customer_name)): ?>
+        <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 w-full max-w-sm mb-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-gray-500">Nama Pemesan</span>
+                <span class="font-semibold text-gray-800"><?= esc($order->customer_name) ?></span>
+            </div>
+            <div class="flex items-center justify-between text-sm mt-2">
+                <span class="text-gray-500">Metode Bayar</span>
+                <span class="font-semibold text-gray-800">Tunai</span>
+            </div>
+        </div>
+        <?php endif; ?>
 
         <?php if ($table): ?>
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5 w-full max-w-sm mb-6">
